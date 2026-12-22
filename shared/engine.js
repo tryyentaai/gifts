@@ -68,10 +68,12 @@ export function startGift(cfg) {
   cfg.preload.forEach(n => { new Image().src = `../art/${n}.webp`; });
 
   const mood = m => { const src = `../art/${cfg.muse}-${m}.webp`; if (muse.getAttribute('src') !== src) muse.src = src; if (!calm) { muse.classList.remove('hop'); void muse.offsetWidth; muse.classList.add('hop'); } };
-  const speak = (t, m) => { say.textContent = t; say.classList.remove('in'); void say.offsetWidth; say.classList.add('in'); if (m) mood(m); };
+  const speak = (t, m) => { say.textContent = t; say.classList.remove('in'); void say.offsetWidth; say.classList.add('in'); clearTimeout(speak.t); speak.t = setTimeout(() => say.classList.remove('in'), 450); if (m) mood(m); };
+  /** Failsafe: if a browser stalls the entrance animations, show everything anyway. */
+  const settle = () => { const my = token; setTimeout(() => { if (my === token) { play.querySelectorAll('.enter').forEach(e => e.classList.remove('enter')); document.body.classList.add('settled'); } }, 1500); };
   const button = (label, fn, cls = 'main') => h('button', { class: cls, type: 'button', onclick: fn }, label);
 
-  function clear() { cleanup.forEach(f => f()); cleanup = []; play.replaceChildren(); acts.replaceChildren(); document.body.classList.remove('nomuse', 'finale', 'intro'); }
+  function clear() { cleanup.forEach(f => f()); cleanup = []; play.replaceChildren(); acts.replaceChildren(); document.body.classList.remove('nomuse', 'finale', 'intro', 'settled'); }
 
   function run(i) {
     clear(); used = 0; const my = ++token, s = cfg.stages[i];
@@ -94,14 +96,14 @@ export function startGift(cfg) {
       if (used >= s.hints.length) hint.textContent = 'Make her do it';
     }, 'hint');
     acts.append(hint);
-    s.run(c); play.querySelectorAll('.enter').forEach((e, n) => e.style.setProperty('--d', `${n * 60}ms`));
+    settle(); s.run(c); play.querySelectorAll('.enter').forEach((e, n) => e.style.setProperty('--d', `${n * 60}ms`));
   }
   const next = i => i + 1 < cfg.stages.length ? run(i + 1) : finale();
 
   function finale() {
     clear(); token++; document.body.classList.add('finale'); document.body.dataset.stage = 'finale'; store.set(key, 'won');
     step.textContent = cfg.end.step; speak(cfg.end.line, 'yay'); todo.textContent = '';
-    play.append(cfg.end.card(names));
+    play.append(cfg.end.card(names)); settle();
     acts.append(button(cfg.end.again, () => { store.set(key, 0); intro(); }, 'hint'));
     confetti(cfg.colors, 220); sfx[cfg.end.tune]();
   }
@@ -109,7 +111,7 @@ export function startGift(cfg) {
   function intro() {
     clear(); token++; document.body.classList.add('intro'); document.body.dataset.stage = 'intro';
     step.textContent = 'Step 1 of 1'; speak(cfg.intro.line, 'hi'); todo.textContent = cfg.intro.todo;
-    play.append(...cfg.intro.scene({ names }));
+    play.append(...cfg.intro.scene({ names })); settle();
     play.querySelectorAll('.enter').forEach((e, n) => e.style.setProperty('--d', `${n * 60}ms`));
     const saved = store.get(key), at = resumeAt(saved, cfg.stages.length);
     acts.append(button(cfg.intro.go, () => { wake(); sfx[cfg.intro.tune]?.(); run(0); }));

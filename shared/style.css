@@ -72,6 +72,7 @@ header{position:absolute;z-index:6;top:max(12px,env(safe-area-inset-top));left:1
 .final .note b{font:400 22px/1.2 var(--display);color:var(--accent);display:block;margin-bottom:4px}.final small{display:block;font-size:13px;margin-top:8px;color:#3d5650}
 .finale #muse{z-index:1}.finale .final{top:62px;translate:-50% 0}.finale .card{animation:land .9s var(--ease) both}.finale .final .note{animation:rise .5s .5s var(--ease) both}
 .tag{background:var(--cream);padding:12px 18px;border-radius:4px;font-size:16px;line-height:1.45;rotate:-3deg;box-shadow:0 4px 0 #0003;width:max-content;max-width:76vw;margin:-44px -4vw 0 auto;position:relative}.tag b{font:400 20px/1 var(--display);color:var(--accent)}
+.settled .banner i,.settled.finale .card,.settled .final .note{animation:none}
 /* birthday bits */
 .shelf{width:min(94vw,560px);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
 .thing{position:relative;background:none;padding:0;width:29%;height:min(23dvh,190px);display:grid;place-items:end center}.fig{position:relative;display:block}.fig img{max-height:min(21dvh,175px);max-width:100%}
@@ -108,6 +109,7 @@ s{text-decoration-thickness:3px}
 @keyframes land{from{opacity:0;transform:translateY(-60px) rotate(-14deg) scale(.7)}60%{transform:rotate(3deg) scale(1.05)}}
 @keyframes flick{to{transform:scale(.88,1.1) skewX(4deg)}}@keyframes dim{0%,70%{opacity:1}100%{opacity:0}}
 @media(max-height:640px){:root{--say:176px}#line{font-size:16px}#say{padding-top:18px}.bday:not([data-stage=intro]):not([data-stage=convert]) .banner{display:none}#play .lockp .chest{display:none}.lockp{top:44%}.final{gap:10px}.final .card{width:54vw}.final .note{padding:10px 14px;font-size:15px}.final small{margin-top:4px}.clock{top:92px;font-size:26px}}
+@media(max-height:730px){#play .lockp .chest{display:none}}
 @media(max-width:359px){#line{font-size:16px}}
 @media(min-width:900px) and (min-height:560px){
  :root{--g:min(34vw,46dvh,460px);--say:210px}
