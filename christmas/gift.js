@@ -187,6 +187,7 @@ const dollar = {
   run(c) {
     const dot = h('button', { class: 'dot', type: 'button', 'aria-label': 'A suspicious decimal point' }), amt = h('div', { class: 'amt' }, '$1', dot, '00'); let done = false;
     c.play.append(h('div', { class: 'c' }, h('div', { class: 'enter' }, card(amt, 'Terms: honestly, just enjoy it')))); c.sfx.trombone();
+    const nag = () => { if (done) return; dot.classList.remove('jig'); void dot.offsetWidth; dot.classList.add('jig'); c.later(nag, 2200); }; c.later(nag, 6000);
     dot.onclick = () => { if (done) return; done = true; c.sfx.plink(); dot.style.transition = 'transform 1s cubic-bezier(.5,0,.9,.6),opacity 1s,width .5s .4s,margin .5s .4s'; dot.style.transform = 'translate(90px,260px) rotate(400deg)'; dot.style.opacity = 0; dot.style.width = 0; dot.style.margin = 0;
       const r = dot.getBoundingClientRect(); confetti(COLORS, 30, { x: r.left, y: r.top }); c.later(() => c.finish('That was not a decimal point. That was glitter. It gets everywhere.', 'So it says...', 'oops'), 900); };
     amt.onclick = e => { if (e.target !== dot && !done) c.say('Yes, one dollar. You could get a very small sock.', 'smug'); };
