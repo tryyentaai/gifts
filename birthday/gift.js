@@ -50,7 +50,7 @@ const sprinkles = {
 };
 
 const candles = {
-  id: 'candles', step: 'Step 3 of 1', mood: 'smug', line: 'I did not have candles. I had candy canes and matches. Blow them out and make a wish.', todo: 'Tap the flames to blow them out.',
+  id: 'candles', step: 'Step 2 of 1', mood: 'smug', line: 'Cake! I did not have candles. I had candy canes and matches. Blow them out and make a wish.', todo: 'Tap the flames to blow them out.',
   hints: ['Candles do not usually have a power cord.', 'Follow the orange cord down to the plug. Pull it.'],
   run(c) {
     const cake = h('div', { class: 'cake g enter' }, art('cake')); c.play.append(banner(true), h('div', { class: 'c', style: { top: '50%' } }, cake));
@@ -58,7 +58,7 @@ const candles = {
     const cs = X.map((x, i) => { const b = h('button', { class: 'candle', type: 'button', 'aria-label': `Candle ${i + 1}`, style: { left: x + '%', top: Y[i] + '%' }, html: '<svg viewBox="0 0 34 84"><g class="flame"><path d="M12 0c8 9 9 14 7 19a7.500 7.500 0 0 1-14 0C3 14 9 9 12 0z" fill="#ffb02e"/><path d="M12 11c3 4 4 7 2.500 10h-5C8 18 10 15 12 11z" fill="#fff4c9"/></g><path d="M12 84V38c0-12 16-12 16 0v5" fill="none" stroke="#12302a" stroke-width="12" stroke-linecap="round"/><path d="M12 84V38c0-12 16-12 16 0v5" fill="none" stroke="#fff4e3" stroke-width="8" stroke-linecap="round"/><path d="M12 84V38c0-12 16-12 16 0v5" fill="none" stroke="#d32f4e" stroke-width="8" stroke-dasharray="7 8"/></svg>' });
       b.onclick = () => { if (off || b.classList.contains('out')) return; b.classList.add('out'); c.sfx.blow(); if (cs.every(k => k.classList.contains('out'))) { round++; c.later(relight, 700); } }; cake.append(b); return b; });
     const cv = h('canvas', { class: 'over' }); cake.insertBefore(cv, cs[0]); sprinkler(cv)(270);
-    const relight = () => { if (off) return; cs.forEach((b, i) => c.later(() => !off && (b.classList.remove('out'), c.sfx.tick()), i * 90)); c.say(['They came back! Trick candles. From the Christmas box. Again!', 'Back again. That is a lot of commitment from a candy cane.', 'I may have wired them to something. I was in a hurry.', 'You have great lungs. I would look at the wire, though.'][Math.min(round - 1, 3)], round > 1 ? 'tired' : 'oops'); if (round >= 3) c.todo('Find out what is powering the candles.'); };
+    const relight = () => { if (off) return; cs.forEach((b, i) => c.later(() => !off && (b.classList.remove('out'), c.sfx.tick()), i * 90)); c.say(['They came back! Trick candles. From the Christmas box. Again!', 'I may have wired them to something. I was in a hurry.', 'You have great lungs. I would look at the wire, though.'][Math.min(round - 1, 2)], round > 1 ? 'tired' : 'oops'); if (round >= 2) c.todo('Find out what is powering the candles.'); };
     c.later(() => { const p = c.play.getBoundingClientRect(), k = cake.getBoundingClientRect(), W = p.width, H = p.height, sx = k.left - p.left + k.width * .72, sy = k.top - p.top + k.height * .7, ex = W - 62, ey = H - 58;
       const cord = NS(`<svg class="cord" viewBox="0 0 ${W} ${H}"><path d="M${sx} ${sy}C${sx + 90} ${sy + 20} ${W - 10} ${ey - 120} ${ex - 70} ${ey - 50}S${ex - 60} ${ey} ${ex} ${ey}" fill="none" stroke="#12302a" stroke-width="10" stroke-linecap="round"/><path d="M${sx} ${sy}C${sx + 90} ${sy + 20} ${W - 10} ${ey - 120} ${ex - 70} ${ey - 50}S${ex - 60} ${ey} ${ex} ${ey}" fill="none" stroke="#ff8a3d" stroke-width="6" stroke-linecap="round"/></svg>`);
       const plug = h('button', { class: 'plug', type: 'button', 'aria-label': 'A plug in a socket', style: { left: ex - 32 + 'px', top: ey - 38 + 'px' }, html: '<svg viewBox="0 0 76 76"><rect x="22" y="8" width="50" height="60" rx="7" fill="#fff4e3" stroke="#12302a" stroke-width="2.500"/><path d="M41 52v7M53 52v7" stroke="#12302a" stroke-width="4"/><g class="pg"><rect x="28" y="20" width="36" height="24" rx="6" fill="#ff8a3d" stroke="#12302a" stroke-width="2.500"/><path d="M28 32H6" stroke="#ff8a3d" stroke-width="6"/></g></svg>' });
@@ -68,7 +68,7 @@ const candles = {
 };
 
 const age = {
-  id: 'age', step: 'Step 4 of 2', mood: 'hi', line: 'Quick form for the insurance. How old are you today? Be honest.', todo: 'Set your age and confirm.',
+  id: 'age', step: 'Final step', mood: 'hi', line: 'Quick form for the insurance, after the cake thing. How old are you today? Be honest.', todo: 'Set your age and confirm.',
   hints: ['The form already knows how old you are.', 'You are 29. Just press confirm.'],
   run(c) {
     let v = 50, tries = 0, moving = false; const n = h('div', { class: 'age' }, '50'), r = h('input', { type: 'range', min: 1, max: 110, value: 50, 'aria-label': 'Your age' }), b = h('button', { class: 'main', type: 'button' }, 'Confirm');
@@ -115,14 +115,14 @@ const socks = {
 };
 
 const bar = {
-  id: 'bar', step: 'Step 7 of 3', mood: 'tired', line: 'It is a gift card, but it still thinks it is Christmas. Converting it now. Nobody touch anything.', todo: 'Wait patiently.',
+  id: 'bar', step: 'Step 4 of 3', mood: 'tired', line: 'Your present! It is a gift card, but it still thinks it is Christmas. Converting it now. Nobody touch anything.', todo: 'Wait patiently.',
   hints: ['It has been at 99 for a while. I think it wants a push.', 'Drag the yellow handle to the end. Then do it again.'],
   run(c) {
     const fill = h('i'), nub = h('button', { class: 'nub grab', type: 'button', 'aria-label': 'Push the bar to 100', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' }), track = h('div', { class: 'bar' }, fill, nub), pct = h('div', { class: 'pct' }, '0%'), job = h('p', { class: 'job' }, 'Removing reindeer');
     c.play.append(banner(true), h('div', { class: 'c', style: { top: '44%' } }, h('div', { class: 'panel enter' }, h('h2', {}, 'Converting Christmas to Birthday'), pct, track, job)));
     const pos = p => 4 + p * .84, JOBS = [[0, 'Removing reindeer'], [22, 'Reindeer refused to leave'], [41, 'Replacing snow with confetti'], [63, 'Telling Gary about the party'], [82, 'Gary is bringing Dave'], [97, 'Almost done']]; let p = 0, s = { pct: 0, shoves: 0 }, ready = false;
     const show = x => { fill.style.width = pos(x) + '%'; nub.style.left = pos(x) + '%'; pct.textContent = Math.floor(x) + '%'; };
-    c.frame(dt => { p = Math.min(99, p + dt * (p > 80 ? 11 : 24)); show(p); job.textContent = JOBS.filter(j => j[0] <= p).pop()[1]; if (p >= 99) { c.later(() => { job.textContent = 'Still 99. Any moment now.'; c.say('It does this.', 'smug'); }, 2200); c.later(() => { job.textContent = 'Have you tried pushing it?'; nub.classList.add('on'); ready = true; c.todo('Push it to 100.'); c.say('Fine. Push it. Physically. I will not tell anyone.', 'tired'); }, 5200); return false; } });
+    c.frame(dt => { p = Math.min(99, p + dt * (p > 80 ? 11 : 24)); show(p); job.textContent = JOBS.filter(j => j[0] <= p).pop()[1]; if (p >= 99) { c.later(() => { job.textContent = 'Still 99. Any moment now.'; c.say('It does this.', 'smug'); }, 2200); c.later(() => { job.textContent = 'Have you tried pushing it?'; nub.classList.add('on'); ready = true; c.todo('Push it to 100.'); c.say('Fine. Push it. Physically. I will not tell anyone.', 'tired'); }, 4200); return false; } });
     const drop = x => { if (!ready || c.over) return; s = barDrop(x, s.shoves); if (s.done) { ready = false; nub.classList.remove('on'); let k = 100; const over = () => { k += 7; pct.textContent = k + '%'; fill.style.width = Math.min(130, pos(k)) + '%'; c.sfx.tick(); if (k < 142) c.later(over, 70); else { job.textContent = 'Birthday installed. Slightly too much birthday.'; c.party(60); c.finish('A hundred and forty-two percent birthday. We will not be putting that back.', 'Give me the card'); } }; over(); } else { if (x >= 100) { c.sfx.boing(); c.say('It slid back! Rude. Once more, with feeling.', 'oops'); } fill.style.transition = nub.style.transition = 'width .4s,left .4s'; show(99); c.later(() => { fill.style.transition = nub.style.transition = ''; }, 420); } };
     let at = 99; drag(nub, track, { move: q => { if (!ready) return; at = clamp((q.x / track.clientWidth * 100 - 4) / .84, 60, 101); if (at > 99) at = 100; show(at); }, end: () => drop(at) });
     nub.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); drop(100); } });
@@ -147,23 +147,23 @@ const inspect = {
 
 const card = (amt, no) => h('div', { class: 'card real' }, h('div', { class: 'brand' }, 'The RealReal'), h('div', { class: 'kind' }, 'Gift card'), amt, h('div', { class: 'no' }, no));
 const digits = {
-  id: 'digits', step: 'Actual final step', mood: 'oops', line: 'The stamp knocked the numbers loose. They are all there. They are just not in order.', todo: 'Tap the card to shake it.',
+  id: 'digits', step: 'Actual final step', mood: 'oops', line: 'The extra birthday knocked the numbers loose. They are all there. They are just not in order.', todo: 'Tap the card to shake it.',
   hints: ['Tap the card. Keep tapping. It has to land somewhere.', 'If it says 510, please do not screenshot it.'],
   run(c) {
-    const S = ['$051', '$015', '$501', '$510', '$150'], SAY = [, 'Fifteen dollars. Technically still a gift. Again.', 'Five hundred and one! No. Quickly, tap it again.', 'Five hundred and TEN? Do not get attached. Tap it. Tap it now.']; let i = 0, busy = false; const amt = h('div', { class: 'amt' }, S[0]), b = h('button', { class: 'obj enter', type: 'button', 'aria-label': 'Shake the card' }, card(amt, 'Digits may shift in transit'));
+    const S = ['$051', '$015', '$501', '$510', '$150'], SAY = [, 'Fifteen dollars. Technically still a gift.', 'Five hundred and one! No. Quickly, tap it again.', 'Five hundred and TEN? Do not get attached. Tap it. Tap it now.']; let i = 0, busy = false; const amt = h('div', { class: 'amt' }, S[0]), b = h('button', { class: 'obj enter', type: 'button', 'aria-label': 'Shake the card' }, card(amt, 'Digits may shift in transit'));
     c.play.append(banner(true), h('div', { class: 'c', style: { top: '44%' } }, b));
     b.onclick = () => { if (busy || c.over) return; busy = true; i++; c.sfx.boing(); b.classList.remove('enter', 'jig'); void b.offsetWidth; b.classList.add('jig'); c.later(() => { amt.textContent = S[i]; busy = false; if (i === 4) { c.sfx.yes(); c.finish('One hundred and fifty. There it is. Nobody breathe on it.', 'Gently now', 'yay'); } else c.say(SAY[i], i > 1 ? 'oops' : 'tired'); }, 320); };
   },
 };
 
 window.gift = startGift({
-  id: 'birthday', muse: 'bday', colors: COLORS, preload: ['cake', 'jar', 'bgift', 'sock', 'tree', 'santa', 'deer', 'wreath', 'cracker', 'bg-bday-p', 'bday-smug', 'bday-oops', 'bday-tired', 'bday-yay', 'bday-loupe'],
+  id: 'birthday-v2', muse: 'bday', colors: COLORS, preload: ['cake', 'bgift', 'tree', 'santa', 'deer', 'wreath', 'cracker', 'bg-bday-p', 'bday-smug', 'bday-oops', 'bday-tired', 'bday-yay'],
   bribe: ['Bribe her for a hint', 'Bribe her again'],
   intro: {
     line: 'Merry Chr... wait. It is your BIRTHDAY? Today? Nobody told me. It is fine. Everything is fine.', todo: '', go: 'It is my birthday', tune: 'mixup',
     scene: ({ names }) => [banner(false), h('div', { class: 'c' }, h('div', { class: 'g enter' }, art('bgift', '', 'A badly wrapped present in Christmas tree paper'), h('div', { class: 'tag enter' }, h('b', {}, 'To: ', h('s', {}, 'Santa'), ` ${names.to || 'You'}`), h('br'), 'Merry ', h('s', {}, 'Christmas'), ' Birthday', names.from ? h('br') : null, names.from ? `From: ${names.from}` : null)))],
   },
-  stages: [convert, sprinkles, candles, age, cut, socks, bar, inspect, digits],
+  stages: [convert, candles, age, bar, digits],
   end: {
     step: 'Step 1 of 1. Done.', tune: 'bday', again: 'Put it back in the box', line: 'One hundred and fifty dollars! Happy birthday! And also, if anyone asks, merry Christmas!',
     card: names => h('div', { class: 'c final' }, card(h('div', { class: 'amt' }, '$150'), 'Card number arriving privately'), h('div', { class: 'note' }, h('b', {}, `Happy birthday${names.to ? ', ' + names.to : ''}`), `Your real card is coming straight from ${names.from || 'the person who sent you this'}. Noelle is not allowed to handle numbers any more.`, h('small', {}, 'A homemade gift page. Not made by or affiliated with The RealReal.'))),
